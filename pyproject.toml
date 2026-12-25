@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvis-ig"
+version = "1.1.0"
+description = "A polite, low-volume Instagram DM auto-reply bot for Termux, Android, and desktop Python."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mohit Verma" }]
+keywords = ["instagram", "auto-reply", "termux", "python", "instagrapi"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Communications :: Chat",
+]
+dependencies = [
+  "Pillow>=10.0",
+  "instagrapi==2.1.2",
+  "pydantic<2",
+  "pycryptodomex>=3.19",
+  "PySocks>=1.7",
+  "requests>=2.31",
+  "typing_extensions>=4.8",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.8"]
+
+[project.scripts]
+jarvis-ig = "jarvis_ig.ig_bot:main"
+
+[project.urls]
+Homepage = "https://github.com/mohittt-vermaa/Jarvis-IG"
+Repository = "https://github.com/mohittt-vermaa/Jarvis-IG"
+Issues = "https://github.com/mohittt-vermaa/Jarvis-IG/issues"
+
+[tool.setuptools.packages.find]
+include = ["jarvis_ig*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S101"]
