@@ -4,6 +4,22 @@ All notable changes to **Jarvis-IG** are documented here. Versioning follows [Se
 
 ---
 
+## [Unreleased]
+
+### Changed
+- Modernized the codebase for Python 3.10+ with typed, validated configuration,
+  side-effect-free imports, `argparse` CLI handling, owner-only credential/session
+  file permissions where supported, and bounded seen-thread memory.
+- Added `pyproject.toml`, Ruff configuration, EditorConfig, GitHub Actions CI,
+  Dependabot, and offline unit tests.
+
+### Fixed
+- Added the missing `time` import used by the polling loop.
+- Session saving now uses instagrapi's settings dump API when available.
+- A failed login retry after an Instagram challenge is now reported instead of
+  being treated as a successful login.
+- Private DM contents are no longer echoed into terminal logs.
+
 ## [1.1.0] — 2026-09-17
 
 ### Added
