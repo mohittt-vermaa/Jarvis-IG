@@ -26,7 +26,7 @@ classifiers = [
 dependencies = [
   "Pillow>=10.0",
   "instagrapi==2.1.2",
-  "pydantic<2",
+  "pydantic<3",
   "pycryptodomex>=3.19",
   "PySocks>=1.7",
   "requests>=2.31",
