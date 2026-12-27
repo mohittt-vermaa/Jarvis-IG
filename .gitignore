@@ -1,5 +1,7 @@
 # Never commit credentials / sessions!
 .env
+.env.*
+!.env.example
 *.session
 session.json
 ig_session*.json
@@ -23,3 +25,9 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Tooling caches / coverage
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/

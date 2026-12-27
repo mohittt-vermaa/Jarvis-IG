@@ -3,7 +3,8 @@
 <div align="center">
 
 [![Version](https://img.shields.io/badge/version-1.1.0-6d28d9?style=for-the-badge)](CHANGELOG.md)
-[![Python](https://img.shields.io/badge/python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![CI](https://github.com/mohittt-vermaa/Jarvis-IG/actions/workflows/ci.yml/badge.svg)](https://github.com/mohittt-vermaa/Jarvis-IG/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/platform-Termux_%7C_Android_%7C_PC_%7C_Mac_%7C_Linux-EC4899?style=for-the-badge&logo=android&logoColor=white)](#-quick-start)
 [![Made with](https://img.shields.io/badge/Made_with-❤️-ff6b9d?style=for-the-badge)](#-about)
 [![Portfolio](https://img.shields.io/badge/🌐_Portfolio-mohittt--vermaa.github.io-6d28d9?style=for-the-badge)](https://mohittt-vermaa.github.io/)
@@ -58,10 +59,10 @@ python ig_bot.py --reset
 
 ## 💻 Quick Start (PC / Mac / Linux)
 
-Requires Python 3.9+ and [Pillow](https://pypi.org/project/Pillow/):
+Requires Python 3.10+ and [Pillow](https://pypi.org/project/Pillow/):
 
 ```bash
-pip install Pillow pydantic instagrapi
+pip install Pillow "pydantic<2" "instagrapi==2.1.2"
 curl -o ig_bot.py https://raw.githubusercontent.com/mohittt-vermaa/Jarvis-IG/main/jarvis_ig/ig_bot.py
 python ig_bot.py
 ```
@@ -103,12 +104,35 @@ Session saving means you only go through login/2FA once per device.
 ```
 Jarvis-IG/
 ├── jarvis_ig/
+│   ├── __init__.py        # Package metadata
 │   └── ig_bot.py          # The entire bot — single file, zero config needed
+├── tests/                 # Offline config/CLI tests (no Instagram login)
+├── .github/workflows/     # CI for Python 3.10–3.13
+├── pyproject.toml         # Package, dependency, and Ruff configuration
 ├── CHANGELOG.md           # Version history
 ├── LICENSE                # MIT License
 ├── .gitignore             # Protects your credentials from being committed
 └── README.md              # You are here
 ```
+
+---
+
+## 🧪 Development
+
+The bot remains a single downloadable file, but the repository now has modern
+project metadata, Ruff linting, Dependabot updates, and offline tests. The tests
+never log in to Instagram or use real credentials:
+
+```bash
+python -m pip install ruff
+ruff check .
+python -m compileall -q jarvis_ig tests
+python -m unittest discover -s tests -v
+python -m jarvis_ig.ig_bot --help
+```
+
+Importing `jarvis_ig.ig_bot` is side-effect free: dependency installation,
+credential prompts, and client creation happen only when the bot is started.
 
 ---
 
@@ -154,7 +178,7 @@ For true 24/7 even when your phone is off, host it on a free cloud:
 
 - 🌐 Portfolio: [mohittt-vermaa.github.io](https://mohittt-vermaa.github.io/)
 - 💼 LinkedIn: [mohit-verma-a05570437](https://www.linkedin.com/in/mohit-verma-a05570437)
-- 📸 Instagram: [@mohittt_vermaa0](https://www.instagram.com/mohittt_vermaa0/)
+- 📸 Instagram: [@moverinn](https://www.instagram.com/moverinn/)
 - 📝 Blog: [mohittt-vermaa.blogspot.com](https://mohittt-vermaa.blogspot.com/)
 - ✍️ Hashnode: [@mohit-](https://hashnode.com/@mohit-)
 - 📧 Email: mohitkumar190031@gmail.com
